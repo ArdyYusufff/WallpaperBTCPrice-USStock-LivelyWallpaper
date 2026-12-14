@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Market Terminal</title>
+    <meta
+      name="description"
+      content="Real-time cryptocurrency and US stock market desktop terminal wallpaper with interactive candlestick charts, global session clocks, and Lively Wallpaper integration."
+    />
+    <meta property="og:title" content="Market Terminal" />
+    <meta
+      property="og:description"
+      content="Real-time cryptocurrency and US stock market desktop terminal wallpaper with interactive candlestick charts and global session clocks."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="./assets/icons/terminal-icon.svg" />
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/layout.css" />
+    <link rel="stylesheet" href="./css/responsive.css" />
+  </head>
+  <body>
+    <div id="terminalShell" class="terminal-shell">
+      <!-- Top Bar -->
+      <header class="terminal-header" role="banner">
+        <div class="brand-group">
+          <img
+            src="./assets/icons/terminal-icon.svg"
+            alt=""
+            class="brand-mark"
+            width="18"
+            height="18"
+          />
+          <span class="brand-title">MARKET TERMINAL</span>
+        </div>
+
+        <div class="header-meta" aria-live="polite">
+          <span id="headerDate">--</span>
+          <span class="meta-sep" aria-hidden="true">·</span>
+          <span class="status-inline" id="connectionBadge">
+            <span class="status-dot" id="connectionDot"></span>
+            <span id="connectionLabel">CONNECTING</span>
+          </span>
+          <span class="meta-sep hide-compact" aria-hidden="true">·</span>
+          <span class="hide-compact">Updated <span id="lastUpdateText" class="mono">--:--:--</span></span>
+          <span class="meta-sep" aria-hidden="true">·</span>
+          <span id="globalMarketSummary">US Session: -- · Crypto: 24/7</span>
+        </div>
+
+        <div class="header-actions">
+          <button
+            id="btnRefreshNow"
+            class="btn-ghost"
+            type="button"
+            title="Refresh market data now"
+          >
+            Refresh
+          </button>
+          <button
+            id="btnOpenSettings"
+            class="btn-ghost"
+            type="button"
+            title="Customize terminal settings"
+          >
+            Settings
+          </button>
+        </div>
+      </header>
+
+      <!-- Main 3-Column Workspace -->
+      <main id="terminalWorkspace" class="terminal-workspace">
+        <!-- Left Section: Cryptocurrency Watchlist -->
+        <section class="panel panel-left" aria-label="Cryptocurrency Watchlist">
+          <div class="panel-header">
+            <h2 class="panel-title">Cryptocurrency</h2>
+            <span id="cryptoProviderLabel" class="panel-subtitle">Binance WS</span>
+          </div>
+          <div class="panel-body">
+            <div id="cryptoWatchlist" class="watchlist" role="list"></div>
+          </div>
+        </section>
+
+        <!-- Center Section: Interactive Candlestick Chart -->
+        <section class="panel panel-center" aria-label="Market Chart">
+          <div class="chart-topbar">
+            <div class="chart-asset-info">
+              <span id="chartSymbol" class="chart-symbol">BTC</span>
+              <span id="chartName" class="chart-name">Bitcoin / USD</span>
+              <span id="chartLivePrice" class="chart-live-price tabular">--</span>
+              <span id="chartLiveChange" class="chart-live-change tabular">--</span>
+            </div>
+            <div id="timeframeBar" class="timeframe-bar" role="group" aria-label="Chart Timeframe">
+              <button type="button" class="tf-btn" data-tf="1m">1m</button>
+              <button type="button" class="tf-btn" data-tf="5m">5m</button>
+              <button type="button" class="tf-btn" data-tf="15m">15m</button>
+              <button type="button" class="tf-btn" data-tf="1h">1h</button>
+              <button type="button" class="tf-btn" data-tf="4h">4h</button>
+              <button type="button" class="tf-btn" data-tf="1d">1d</button>
+              <button type="button" class="tf-btn" data-tf="1w">1w</button>
+            </div>
+          </div>
+
+          <div class="chart-ohlcv-strip">
+            <div id="chartOhlcvReadout" class="ohlcv-values">
+              <span class="ohlcv-item"><strong>O</strong><span id="ohlcvOpen">--</span></span>
+              <span class="ohlcv-item"><strong>H</strong><span id="ohlcvHigh">--</span></span>
+              <span class="ohlcv-item"><strong>L</strong><span id="ohlcvLow">--</span></span>
+              <span class="ohlcv-item"><strong>C</strong><span id="ohlcvClose">--</span></span>
+              <span class="ohlcv-item"><strong>V</strong><span id="ohlcvVol">--</span></span>
+            </div>
+            <span id="chartSourceMeta" class="mono">Source: --</span>
+          </div>
+
+          <div class="chart-stage">
+            <div id="chartContainer" class="chart-canvas-host"></div>
+            <div id="chartOverlay" class="chart-overlay-msg hidden">
+              <p id="chartOverlayTitle" class="chart-overlay-title">Chart Unavailable</p>
+              <p id="chartOverlayDesc" class="chart-overlay-desc"></p>
+              <button id="chartOverlayAction" type="button" class="btn-primary hidden">
+                Configure API Key
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Section: US Stocks & Major Indices -->
+        <section class="panel panel-right" aria-label="US Equities and Indices">
+          <div class="panel-header">
+            <h2 class="panel-title">US Equities</h2>
+            <span id="stockProviderLabel" class="panel-subtitle">Unconfigured</span>
+          </div>
+
+          <div id="stockConfigBanner" class="stock-config-bar hidden">
+            <span>Enter a free Finnhub or Twelve Data API key for live US stock quotes.</span>
+            <button id="btnBannerConfigure" type="button" class="btn-ghost">Configure</button>
+          </div>
+
+          <div class="panel-body">
+            <div id="stockWatchlist" class="watchlist" role="list"></div>
+
+            <div class="indices-section" aria-label="Major Market Indices">
+              <div class="section-subbar">
+                <span>Major Indices</span>
+                <span id="indicesStatusMeta" class="mono">--</span>
+              </div>
+              <div id="indicesList"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Bottom Section: Global Clocks & Session Status -->
+      <footer class="terminal-footer" role="contentinfo">
+        <div class="world-clocks">
+          <div class="clock-item">
+            <span class="clock-city">JKT</span>
+            <span id="clockJakarta" class="clock-time">--:--:--</span>
+          </div>
+          <div class="clock-item">
+            <span class="clock-city">NYC</span>
+            <span id="clockNewYork" class="clock-time">--:--:--</span>
+          </div>
+          <div class="clock-item">
+            <span class="clock-city">LON</span>
+            <span id="clockLondon" class="clock-time">--:--:--</span>
+          </div>
+          <div class="clock-item">
+            <span class="clock-city">TYO</span>
+            <span id="clockTokyo" class="clock-time">--:--:--</span>
+          </div>
+        </div>
+
+        <div class="session-meta">
+          <span id="footerUsSession">US Equities: --</span>
+          <span class="meta-sep" aria-hidden="true">·</span>
+          <span id="footerCryptoSession">Crypto: 24/7 OPEN</span>
+          <span class="meta-sep" aria-hidden="true">·</span>
+          <span id="footerNetStatus">Network: ONLINE</span>
+          <span class="meta-sep hide-compact" aria-hidden="true">·</span>
+          <span id="footerProviderStatus" class="hide-compact">Providers: --</span>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Settings / Customization Modal -->
+    <div id="settingsBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+      <div class="settings-modal">
+        <div class="modal-header">
+          <h3 id="settingsModalTitle" class="modal-title">Terminal Customization</h3>
+          <button id="btnCloseSettings" type="button" class="btn-ghost">Close</button>
+        </div>
+
+        <div class="modal-body">
+          <div class="settings-section">
+            <h4 class="settings-heading">US Stock Market API Configuration</h4>
+            <div class="settings-grid">
+              <div class="field">
+                <label class="field-label" for="cfgStockProvider">Primary US Stock Provider</label>
+                <select id="cfgStockProvider" class="select">
+                  <option value="finnhub">Finnhub (60 req/min quotes, CORS)</option>
+                  <option value="twelvedata">Twelve Data (Quotes + OHLCV Charts)</option>
+                  <option value="alphavantage">Alpha Vantage (25 req/day)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field-label" for="cfgRefreshInterval">Stock Refresh Interval</label>
+                <select id="cfgRefreshInterval" class="select">
+                  <option value="15">Every 15 seconds</option>
+                  <option value="30">Every 30 seconds</option>
+                  <option value="60">Every 60 seconds (Recommended)</option>
+                  <option value="120">Every 2 minutes</option>
+                  <option value="300">Every 5 minutes</option>
+                </select>
+              </div>
+              <div class="field field-full">
+                <label class="field-label" for="cfgStockApiKey">Primary Stock API Key (Stored locally in browser)</label>
+                <input id="cfgStockApiKey" class="input mono" type="password" autocomplete="off" placeholder="Paste your free Finnhub, Twelve Data, or Alpha Vantage key" />
+              </div>
+              <div class="field field-full">
+                <label class="field-label" for="cfgTwelveDataKey">Optional Twelve Data Key (Enables US Stock Candlestick Charts when using Finnhub quotes)</label>
+                <input id="cfgTwelveDataKey" class="input mono" type="password" autocomplete="off" placeholder="Optional free Twelve Data key for stock history charts" />
+                <p class="field-hint">
+                  Keys remain strictly in your local browser storage / Lively Wallpaper configuration and are sent directly to your chosen provider. Never fabricated.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <h4 class="settings-heading">Appearance & Desktop Icon Safe Area</h4>
+            <div class="settings-grid">
+              <div class="field">
+                <label class="field-label" for="cfgBgColor">Background Color</label>
+                <input id="cfgBgColor" class="input" type="color" value="#050608" />
+              </div>
+              <div class="field">
+                <label class="field-label" for="cfgAccentColor">Accent Color</label>
+                <input id="cfgAccentColor" class="input" type="color" value="#2F81F7" />
+              </div>
+              <div class="field">
+                <label class="field-label" for="cfgFontScale">Font Size</label>
+                <select id="cfgFontScale" class="select">
+                  <option value="0.9">Compact (90%)</option>
+                  <option value="1">Standard (100%)</option>
+                  <option value="1.12">Large (112%)</option>
+                  <option value="1.25">4K Display (125%)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field-label" for="cfgOpacity">Panel Opacity (<span id="cfgOpacityVal">95%</span>)</label>
+                <input id="cfgOpacity" type="range" min="0.55" max="1" step="0.05" value="0.95" />
+              </div>
+              <div class="field field-full">
+                <label class="field-label" for="cfgSafeArea">Windows Desktop Icon Safe Area</label>
+                <select id="cfgSafeArea" class="select">
+                  <option value="minimal">Minimal Margin (12px)</option>
+                  <option value="left">Left Desktop Icons Safe (96px left margin)</option>
+                  <option value="topleft">Top &amp; Left Icons Safe (96px left / 56px top)</option>
+                  <option value="wide">Wide Presentation Margin (128px left/right)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <h4 class="settings-heading">Panel Visibility & Performance</h4>
+            <div class="checkbox-grid">
+              <label class="check-item"><input id="cfgShowChart" type="checkbox" checked /> Show Center Chart</label>
+              <label class="check-item"><input id="cfgShowStocks" type="checkbox" checked /> Show US Stocks &amp; Indices</label>
+              <label class="check-item"><input id="cfgShowClock" type="checkbox" checked /> Show Global Clocks Bar</label>
+              <label class="check-item"><input id="cfgPerfMode" type="checkbox" /> Laptop Performance Mode</label>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <h4 class="settings-heading">Default Chart &amp; Watchlist Assets</h4>
+            <div class="settings-grid">
+              <div class="field">
+                <label class="field-label" for="cfgDefaultAsset">Default Chart Asset</label>
+                <select id="cfgDefaultAsset" class="select"></select>
+              </div>
+              <div class="field">
+                <label class="field-label" for="cfgDefaultTf">Default Chart Timeframe</label>
+                <select id="cfgDefaultTf" class="select">
+                  <option value="1m">1m</option>
+                  <option value="5m">5m</option>
+                  <option value="15m">15m</option>
+                  <option value="1h">1h</option>
+                  <option value="4h">4h</option>
+                  <option value="1d">1d</option>
+                  <option value="1w">1w</option>
+                </select>
+              </div>
+              <div class="field field-full">
+                <span class="field-label">Cryptocurrency Watchlist</span>
+                <div id="cfgCryptoChecks" class="checkbox-grid"></div>
+              </div>
+              <div class="field field-full">
+                <span class="field-label">US Equities Watchlist</span>
+                <div id="cfgStockChecks" class="checkbox-grid"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button id="btnResetSettings" type="button" class="btn-ghost">Reset Defaults</button>
+          <div style="display:flex; gap:8px;">
+            <button id="btnCancelSettings" type="button" class="btn-ghost">Cancel</button>
+            <button id="btnSaveSettings" type="button" class="btn-primary">Save &amp; Apply</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Local Charting Library (No CDN required) -->
+    <script defer src="./assets/libraries/lightweight-charts.standalone.js"></script>
+    <!-- Vanilla ES6+ Terminal Modules (Classic defer scripts for file:// compatibility) -->
+    <script defer src="./js/config.js"></script>
+    <script defer src="./js/requests.js"></script>
+    <script defer src="./js/storage.js"></script>
+    <script defer src="./js/market-session.js"></script>
+    <script defer src="./js/connection.js"></script>
+    <script defer src="./js/clock.js"></script>
+    <script defer src="./js/crypto.js"></script>
+    <script defer src="./js/stocks.js"></script>
+    <script defer src="./js/chart.js"></script>
+    <script defer src="./js/lively.js"></script>
+    <script defer src="./js/main.js"></script>
+  </body>
+</html>

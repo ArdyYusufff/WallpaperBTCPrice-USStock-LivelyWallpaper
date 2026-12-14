@@ -1,0 +1,119 @@
+{
+  "lblAppearance": {
+    "type": "label",
+    "value": "Appearance & Safe Area"
+  },
+  "bgColor": {
+    "type": "color",
+    "value": "#050608",
+    "text": "Background Color"
+  },
+  "accentColor": {
+    "type": "color",
+    "value": "#2F81F7",
+    "text": "Accent Color"
+  },
+  "fontScale": {
+    "type": "dropdown",
+    "value": 1,
+    "text": "Font Scale",
+    "items": ["Compact (90%)", "Standard (100%)", "Large (112%)", "4K Display (125%)"]
+  },
+  "widgetOpacity": {
+    "type": "slider",
+    "min": 0.55,
+    "max": 1.0,
+    "step": 0.05,
+    "value": 0.95,
+    "text": "Panel Opacity"
+  },
+  "safeAreaMode": {
+    "type": "dropdown",
+    "value": 1,
+    "text": "Desktop Icon Safe Area",
+    "items": ["Minimal (12px)", "Left Icons Safe (96px)", "Top-Left Safe (96px / 56px)", "Wide Margin (128px)"]
+  },
+  "lblLayout": {
+    "type": "label",
+    "value": "Panels & Chart Defaults"
+  },
+  "showChart": {
+    "type": "checkbox",
+    "value": true,
+    "text": "Show Center Candlestick Chart"
+  },
+  "showStocks": {
+    "type": "checkbox",
+    "value": true,
+    "text": "Show US Stocks & Indices Panel"
+  },
+  "showClock": {
+    "type": "checkbox",
+    "value": true,
+    "text": "Show Global Clocks & Session Bar"
+  },
+  "defaultAsset": {
+    "type": "dropdown",
+    "value": 0,
+    "text": "Default Chart Asset",
+    "items": ["BTC", "ETH", "SOL", "BNB", "XRP", "ADA", "DOGE", "NVDA", "AAPL", "MSFT", "TSLA", "AMZN", "GOOGL", "META", "AMD"]
+  },
+  "defaultTimeframe": {
+    "type": "dropdown",
+    "value": 3,
+    "text": "Default Chart Timeframe",
+    "items": ["1m", "5m", "15m", "1h", "4h", "1d", "1w"]
+  },
+  "lblAssets": {
+    "type": "label",
+    "value": "Watchlist Selection (Comma-Separated Symbols)"
+  },
+  "cryptoSymbols": {
+    "type": "textbox",
+    "value": "BTC,ETH,SOL,BNB,XRP,ADA,DOGE",
+    "text": "Crypto Watchlist"
+  },
+  "stockSymbols": {
+    "type": "textbox",
+    "value": "NVDA,AAPL,MSFT,TSLA,AMZN,GOOGL,META,AMD",
+    "text": "US Stocks Watchlist"
+  },
+  "lblData": {
+    "type": "label",
+    "value": "Market Data & Performance"
+  },
+  "stockProvider": {
+    "type": "dropdown",
+    "value": 0,
+    "text": "US Stock Provider",
+    "items": ["Finnhub (Quotes)", "Twelve Data (Quotes + Charts)", "Alpha Vantage (Daily/Quotes)"]
+  },
+  "stockApiKey": {
+    "type": "textbox",
+    "value": "",
+    "text": "Primary Stock API Key"
+  },
+  "twelveDataApiKey": {
+    "type": "textbox",
+    "value": "",
+    "text": "Twelve Data Key (Optional Chart Fallback)"
+  },
+  "refreshIntervalSec": {
+    "type": "slider",
+    "min": 15,
+    "max": 300,
+    "step": 15,
+    "value": 60,
+    "text": "Stock Refresh Interval (Seconds)"
+  },
+  "performanceMode": {
+    "type": "checkbox",
+    "value": false,
+    "text": "Laptop Performance Mode (Reduced Redraws)"
+  },
+  "btnReset": {
+    "type": "button",
+    "value": "Reset Terminal Preferences",
+    "text": "Restore Defaults"
+  }
+}

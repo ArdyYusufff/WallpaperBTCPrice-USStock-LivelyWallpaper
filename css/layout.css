@@ -1,0 +1,49 @@
+/* Desktop Wallpaper Grid Layout */
+.terminal-shell {
+  width: 100vw;
+  height: 100vh;
+  padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+  display: grid;
+  grid-template-rows: 42px minmax(0, 1fr) 36px;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.terminal-shell.hide-clock {
+  grid-template-rows: 42px minmax(0, 1fr);
+}
+
+.terminal-shell.hide-clock .terminal-footer {
+  display: none;
+}
+
+.terminal-workspace {
+  display: grid;
+  grid-template-columns: minmax(250px, 290px) minmax(0, 1fr) minmax(260px, 310px);
+  gap: 10px;
+  min-height: 0;
+  min-width: 0;
+}
+
+/* When center chart is hidden */
+.terminal-workspace.hide-chart {
+  grid-template-columns: minmax(280px, 1fr) minmax(280px, 1fr);
+}
+
+.terminal-workspace.hide-chart .panel-center {
+  display: none;
+}
+
+/* When right stocks panel is hidden */
+.terminal-workspace.hide-stocks {
+  grid-template-columns: minmax(260px, 310px) minmax(0, 1fr);
+}
+
+.terminal-workspace.hide-stocks .panel-right {
+  display: none;
+}
+
+/* When both chart and stocks are hidden */
+.terminal-workspace.hide-chart.hide-stocks {
+  grid-template-columns: minmax(320px, 480px);
+}

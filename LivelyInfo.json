@@ -1,0 +1,14 @@
+{
+  "AppVersion": "1.0.0",
+  "Title": "Market Terminal",
+  "Thumbnail": "assets/icons/thumbnail.png",
+  "Preview": "assets/icons/thumbnail.png",
+  "Desc": "Minimalist real-time financial market terminal wallpaper featuring live cryptocurrency WebSocket pricing, US equities, TradingView Lightweight Charts, and global session clocks.",
+  "Author": "Market Terminal",
+  "License": "MIT",
+  "Contact": "",
+  "Type": 1,
+  "FileName": "index.html",
+  "Arguments": "--pause-event true",
+  "IsAbsolutePath": false
+}
